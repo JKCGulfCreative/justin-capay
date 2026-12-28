@@ -68,11 +68,11 @@ const rows=chapters.map(([,,,ks],room)=>room===LAST?ringRow():ks.map(k=>{const[w
  const s=screen({m:still,w,h,x:0,y:3.15,z:Z(room),room,power:.4});s.still=still;s.clip=clip;s.key=k;s.hit=1;return s}));
 const sel=chapters.map(()=>0),pose=rows.map(r=>r.map((_,i)=>i));
 
-/* the opening frame: a stack of his own pieces */
-const peel=['wall.jpg','notes.webp','subject.webp','title.webp','caption.webp'].map((f,i)=>{const s=screen({m:image('m/hero_'+f,1),w:rows[0][0].w,h:rows[0][0].h,x:0,y:3.15,z:Z(0),room:0,cut:i?1:0,power:.4});s.hit=1;return s});
+/* the opening frame: one shot from the Lewis trailer, pulled apart into its layers */
+const peel=['wall.jpg','notes.webp','subject.webp','title.webp','caption.webp'].map((f,i)=>{const s=screen({m:image('m/hero_'+f+'?v=2612282346',1),w:rows[0][0].w,h:rows[0][0].h,x:0,y:3.15,z:Z(0),room:0,cut:i?1:0,power:.4});s.hit=1;return s});
 
 /* ---------- walls made of each reel's real soundtrack ---------- */
-const waves=await fetch('m/waves.json').then(r=>r.json()).catch(()=>({}));
+const waves=await fetch('m/waves.json?v=2612282346').then(r=>r.json()).catch(()=>({}));
 const LK=['sparkle-who','spencer-snapchat','beneple-simco','shazzy-dubai','shazzy-luxury','maji-hyrox'],LC=[[.95,.93,.9],[1,.55,.35],[.95,.76,.25],[.25,.72,.86],[.95,.93,.9],[.95,.76,.25],[1,.36,.22],[.13,.84,.65],[.4,.58,1],[.93,.25,.6],[1,.36,.22]];
 const lanes=chapters.map(([n],i)=>[n==='Sound design'?'herbal-sound':LK[i%6],i?14-30*i:14,-16-30*i,[9.6,11,10,10.6,9.8,9.2,10.4,9.6,10.4,9.8,9.4][i<LAST?i%10:10],n==='Sound design'?[1,.42,.62]:LC[i%11]]);
 const bars=[];for(const[k,a,b,x,c]of lanes){const w=waves[k]||[],n=Math.floor((a-b)/.34);for(let i=0;i<n;i++)for(const sd of[-1,1]){const v=w[Math.floor((sd<0?i/n:1-i/n)*w.length)]||.2;bars.push([sd*x,a-i*.34,.12+v*v*2.6,c])}}
@@ -180,8 +180,8 @@ function draw(t,dt){
 
  // the opening frame breathes: apart, together, then the trailer runs, and again
  {const s=rows[0][0],ok=peel.every(p=>p.m.ready);if(ok&&!openAt)openAt=t;const c=openAt?(t-openAt)%13:0,a=ease(c,.5,2.1)*(1-ease(c,5.2,6.2)),run=s.moving&&c>6.3&&c<12.6?1:0;s.run=(s.run||0)+(Math.max(run,on?1:0)-(s.run||0))*(1-Math.exp(-dt*8));
-  s.g.rotation.y=(-.62*a+mouse.sx*.25)*free;s.u.alpha.value=s.run;s.g.position.z=Z(0)+.12;const r=s.g.rotation.y;
-  peel.forEach((p,i)=>{const o=(i-3.9)*a*(tall?.55:1.05);p.g.position.set(s.g.position.x+Math.sin(r)*o,3.15+(i-2)*.05*a,Z(0)+Math.cos(r)*o+i*.012);p.g.rotation.y=r;p.u.alpha.value=s.run>.97?0:1;p.dim=i?1:mix(1,.7,a)})}
+  s.g.rotation.y=(-.42*a+mouse.sx*.25)*free;s.u.alpha.value=s.run;s.g.position.z=Z(0)+.12;const r=s.g.rotation.y;
+  peel.forEach((p,i)=>{const o=(i-1.4)*a*(tall?.55:1.05);p.g.position.set(s.g.position.x+Math.sin(r)*o,3.15+(i-2)*.05*a,Z(0)+Math.cos(r)*o+i*.012);p.g.rotation.y=r;p.u.alpha.value=s.run>.97?0:1;p.dim=i?1:mix(1,.7,a)})}
 
  for(const s of screens){
   const d=s.room-g,seen=1-ease(Math.abs(d),d>0?.72:.4,d>0?1:.75),vis=seen>.01&&s.u.alpha.value>.01;s.g.visible=s.r.visible=vis;if(s.pool)s.pool.visible=vis;if(!vis)continue;

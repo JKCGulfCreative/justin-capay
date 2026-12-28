@@ -5,6 +5,14 @@ const W=16/9,V=9/16;
 const clips={
 'beyond-nature':['Personal film','Beyond Nature',280,'Rivers, waterfalls and a red footbridge in Capiz, filmed with a Mavic Mini.',1280/548],
 'herbal-sound':['P&G, Herbal Essences','Rose, sound design',80,'Original film by P&G. Every sound effect is mine: the drop, the petals, the glass, the hair.',W],
+'lewis-rejection':['Lewis Allsopp, trailer','How to handle rejection',25,'He says selling works like a murder mystery, so the studio turns into an evidence board behind him.',V],
+'lewis-rejection-full':['Lewis Allsopp, full video','How to handle rejection',205,'The video that trailer leads to, cut from the studio team’s long edit so the topic stands on its own.',W],
+'lewis-signs':['Lewis Allsopp, trailer','3 signs real estate isn’t for you',31,'A clock draws itself as he says five o’clock, then the studio becomes a sales floor.',V],
+'lewis-signs-full':['Lewis Allsopp, full video','3 signs real estate isn’t for you',218,'All three signs in one sitting, cut from the studio team’s long edit.',W],
+'lewis-start':['Lewis Allsopp, trailer','Where to start in real estate',29,'Lettings, sales or off-plan. Each one gets its own picture as he weighs it up.',V],
+'lewis-start-full':['Lewis Allsopp, full video','Where to start in real estate',212,'The longer answer, with each route laid out on screen. Cut from the studio team’s long edit.',W],
+'lewis-old':['Lewis Allsopp, trailer','Am I too old to start?',34,'A 50-year-old and a 20-year-old compared in handwriting, ticked off as he speaks.',V],
+'lewis-old-full':['Lewis Allsopp, full video','Am I too old to start?',122,'Two minutes on one worry, cut from the studio team’s long edit.',W],
 'joe-details':['Joe Butler','Luxury is in the details',56,'A handheld walk through a villa. I steadied the camera and kept the feeling of walking with him.',V],
 'joe-wardrobe':['Joe Butler','The accidental wardrobe',43,'This room used to be a study. Hand-drawn arrows show what changed.',V],
 'joe-supply':['Joe Butler','The undersupply myth',58,'Labels and plot lines are drawn on to moving aerial footage, and stay stuck to the ground.',V],
@@ -36,19 +44,20 @@ const pics={
 'sis-77':['Mars Wrigley x Shopee Singapore','7.7 Campaign',V,'The whole shop is an arcade machine, and the vouchers hang in the claw game.']};
 // name on the bar, heading, story, what stands there
 const chapters=[
-['Start','I learned design in layers. Now I make the layers move.','I’m Justin Capay, a video editor and designer in Dubai. This is how I got here, told through the videos I made along the way.',['joe-details']],
+['Start','I learned design in layers. Now I make the layers move.','I’m Justin Capay, a video editor and designer in Dubai. This is how I got here, told through the videos I made along the way.',['lewis-rejection']],
 ['First film','It started with a small drone over the rivers of Capiz','I studied information technology in the Philippines and worked in resort IT on Boracay. Off the clock I flew a Mavic Mini and cut the footage myself.',['beyond-nature']],
 ['Design','Then I spent three years stopping thumbs with a single picture','At ADA I designed for Lazada, Shopee and TikTok Shop across APAC. A sale banner gets about a second. My work there contributed to two Gold APAC awards.',Object.keys(pics).slice(0,10)],
 ['Store in Store','A whole shop, designed as one long scroll','A Store in Store is a brand’s own shop inside Lazada or Shopee. For Mars Wrigley I gave each campaign a world of its own. Open one and scroll it.',['sis-99','sis-77','sis-bday']],
 ['Dubai','In 2025 I landed in the UAE and took the camera out first','New roads, new light, no brief. Looking for the frame before the story is a habit I brought into editing.',Object.keys(pics).slice(10,16)],
 ['Sound design','Close your eyes and it still tells you a story','A film for P&G’s Herbal Essences, made of roses, water and glass. The picture is theirs. The sound effects are mine, so turn it up.',['herbal-sound']],
-['Joe Butler','Now everything moves','At Gulf Podcast Studios I edit video. Joe Butler talks property while he walks through it. I steady the camera, cut to what he’s pointing at, and draw on the picture.',['joe-details','joe-wardrobe','joe-supply','joe-plan','joe-lesson']],
+['Lewis Allsopp','Now everything moves','At Gulf Podcast Studios, one long session with Lewis Allsopp became four topics. Each has a trailer to stop you and a full video to keep you.',['lewis-rejection','lewis-rejection-full','lewis-signs','lewis-signs-full','lewis-start','lewis-start-full','lewis-old','lewis-old-full']],
+['Joe Butler','Then I left the studio','Joe Butler talks property while he walks through it. I steady the camera, cut to what he’s pointing at, and draw on the picture.',['joe-details','joe-wardrobe','joe-supply','joe-plan','joe-lesson']],
 ['Podcasts','One good answer is enough','Shazzy talks about Dubai, property and the news. I look for the minute worth stopping for and build the picture around it.',['shazzy-dubai','shazzy-luxury','shazzy-news']],
 ['Talks','Sometimes it’s one person and a chair','No second voice and nowhere to hide. Pace, framing and a few well-timed drawings hold the attention.',['spencer-snapchat','rajiv-wounds','spencer-yango','sabine-solo','rajiv-storm','sabine-adhoc','rajiv-promise']],
 ['Charities','Some videos ask for more than a like','For The Sparkle Foundation and Project Maji, a view has to become a race or a donation.',['maji-hyrox','sparkle-gala','sparkle-who','maji-glass']],
 ['Beneple','And an office can be a film set','Race seats, a wine evening, an animated story about protecting a family. Beneple is one client with three very different films.',['beneple-simco','beneple-animation','beneple-wine']],
 ['Highlights','That’s the story so far. Now spin it','Drag the ring any way you like. Tap a video to play it, or a design to see it big.',
- ['spencer-yango','d-olay','joe-details','sparkle-gala','maji-glass','d-mars-1111','beneple-animation','shazzy-dubai','p-skyline','spencer-snapchat','sis-77','joe-wardrobe','beneple-simco','d-amorlola','maji-hyrox','sis-99']]];
+ ['lewis-rejection','d-olay','joe-details','sparkle-gala','maji-glass','d-mars-1111','beneple-animation','shazzy-dubai','p-skyline','spencer-snapchat','sis-77','joe-wardrobe','beneple-simco','d-amorlola','maji-hyrox','sis-99']]];
 
 // Simple view: the same chapters as rows. A row is a list of [label, items]; every row shares one height
 const flat=[[],
@@ -57,6 +66,7 @@ const flat=[[],
 [[['',['sis-99','sis-77','sis-bday']]]],
 [[['',['p-skyline','p-wing']]],[['',['p-towers','p-mono','p-dusk','p-street']]]],
 [[['',['herbal-sound']]]],
+[[['Trailers',['lewis-rejection','lewis-signs','lewis-start','lewis-old']]],[['Full videos',['lewis-rejection-full','lewis-signs-full']]],[['',['lewis-start-full','lewis-old-full']]]],
 [[['',['joe-details','joe-wardrobe','joe-supply','joe-plan','joe-lesson']]]],
 [[['',['shazzy-luxury','shazzy-dubai','shazzy-news']]]],
 [[['Spencer Lodge',['spencer-snapchat','spencer-yango']],['Rajiv',['rajiv-wounds','rajiv-storm','rajiv-promise']]],[['Sabine',['sabine-solo','sabine-adhoc']]]],
@@ -69,7 +79,7 @@ const card=(k,span)=>{const[c,t,s,,r]=info(k);return`<button class="reel ${r>1?'
 const line=gs=>{const ks=gs.flatMap(g=>g[1]),sum=ks.reduce((a,k)=>a+ar(k),0),rest=ks.length>1?Math.max(0,2.85-sum):0;let at=1;
  return`<div class="r ${gs.some(g=>g[0])?'named':''}" style="--c:${ks.map(k=>ar(k).toFixed(3)+'fr').join(' ')}${rest>.05?` ${rest.toFixed(3)}fr`:''}">${gs.map(([n,q])=>{const h=n?`<h3 style="--at:${at}/span ${q.length}">${n}</h3>`:'';at+=q.length;const tall=q.filter(k=>ar(k)<=1),m=tall.length;
  return h+q.map(k=>isPic(k)&&!isPage(k)?`<img class="${ar(k)>1.2?'w':''} ${k[0]}" src="m/${k}.jpg" style="--ar:${ar(k)}" alt="${pics[k][0]}, ${pics[k][1]}" loading="lazy">`:card(k,m===3||m===5&&tall.indexOf(k)>1?2:3)).join('')}).join('')}</div>`};
-const opener=`<button class="reel" data-play="joe-details" aria-label="Play Luxury is in the details, Joe Butler"><span><img src="m/joe-details.jpg" alt=""><video src="m/joe-details-loop.mp4" muted loop playsinline preload="none"></video></span><strong>Luxury is in the details</strong><small>Joe Butler, 0:56</small></button>`;
+const opener=`<div class="mini" role="group" aria-label="Selected work, a ring you can drag"><div class="orbit"><div></div></div><div class="mcap" aria-live="polite"><strong></strong><small></small></div><div class="mrow"><button aria-label="Previous">${arrow(-1)}</button><button class="btn">${tri}<span>Play</span></button><button aria-label="Next">${arrow(1)}</button></div></div>`;
 $('toc').innerHTML=chapters.slice(1,-1).map(([n],i)=>`<a href="#s${i+1}">${n}</a>`).join('')+'<a href="#years">Career</a><a href="#me">Contact</a>';
 $('walk').innerHTML=chapters.map(([n,h,p,ks],i)=>{const tag=i?'h2':'h1',last=i===chapters.length-1;
  return`<section class="stop ${i?'':'on'}" id="s${i}" aria-label="${n}"><div class="cap"><${tag} tabindex="-1">${h}</${tag}><p>${p}</p>${i?`<div class="what d3" aria-live="polite"><h3></h3><p class="by"></p><p class="say"></p></div>`:''}<div class="row d3">${
@@ -79,7 +89,7 @@ $('walk').innerHTML=chapters.map(([n,h,p,ks],i)=>{const tag=i?'h2':'h1',last=i==
 
 /* all videos, by client */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,order=Object.keys(clips);
-const groups=[['All',()=>1],...[['Joe Butler','joe'],['Shazzy','shazzy'],['Spencer Lodge','spencer'],['Rajiv','rajiv'],['Sabine','sabine'],['Sparkle','sparkle'],['Project Maji','maji'],['Beneple','beneple'],['Sound design','herbal']].map(([n,p])=>[n,k=>k.startsWith(p)]),['Long-form',k=>ar(k)>1&&k!=='herbal-sound']];
+const groups=[['All',()=>1],...[['Lewis Allsopp','lewis'],['Joe Butler','joe'],['Shazzy','shazzy'],['Spencer Lodge','spencer'],['Rajiv','rajiv'],['Sabine','sabine'],['Sparkle','sparkle'],['Project Maji','maji'],['Beneple','beneple'],['Sound design','herbal']].map(([n,p])=>[n,k=>k.startsWith(p)]),['Long-form',k=>ar(k)>1&&k!=='herbal-sound']];
 const live=e=>{if(calm)return;const b=e.target.closest?.('.reel');if(!b||e.relatedTarget&&b.contains(e.relatedTarget))return;const v=b.querySelector('video'),on=/over|in$/.test(e.type);b.classList.toggle('live',on);if(on)v.play().catch(()=>{});else v.pause()};
 for(const t of['pointerover','pointerout','focusin','focusout'])document.addEventListener(t,live);
 let shownKeys=order;
@@ -104,8 +114,49 @@ dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const k=b.dataset.play,s=b.closest('.strip');play(k,s?[...s.querySelectorAll('[data-play]')].map(x=>x.dataset.play):shownKeys,false)});
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('kylecapay@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address above'}};
+const isFlat=()=>root.classList.contains('flat');
+/* Simple view opening: a small ring of curved pieces in plain CSS 3D. Sideways drag spins it, up and down still scrolls the page */
+const mini=(()=>{
+ const keys=['lewis-rejection','sis-99','joe-details','d-olay','spencer-yango','beneple-animation','p-skyline','sis-77','maji-hyrox','d-mars-1111','sparkle-who','shazzy-dubai'];
+ const box=document.querySelector('.mini'),orbit=box.querySelector('.orbit'),wheel=orbit.firstChild,[prev,open,next]=box.querySelectorAll('.mrow button'),TAU=Math.PI*2,GAP=.1;
+ const total=keys.reduce((s,k)=>s+ar(k)+GAP,0);let at=0;
+ const P=keys.map(k=>{const p={k,arc:ar(k)/total*TAU,c:(at+ar(k)/2)/total*TAU};at+=ar(k)+GAP;return p});
+ let R=0,h=0,a=0,to=0,tilt=-14,tiltTo=-14,front=-1,hold=null,raf=0,t0=0,seen=false,built=false;
+ const clip=document.createElement('video');clip.muted=clip.loop=clip.playsInline=true;clip.preload='auto';
+ const near=x=>{let b=0,d=9;P.forEach((p,i)=>{const e=Math.abs(Math.atan2(Math.sin(p.c+x),Math.cos(p.c+x)));if(e<d){d=e;b=i}});return b};
+ const rest=(i,x)=>x-Math.atan2(Math.sin(P[i].c+x),Math.cos(P[i].c+x));            // the closest angle that puts piece i in front
+ const paint=(p,src,w,H)=>{if(!w)return;const r=ar(p.k),cw=Math.min(w,H*r),ch=cw/r,x=(w-cw)/2,n=p.s.length;p.s.forEach((c,j)=>c.getContext('2d').drawImage(src,x+cw*j/n,0,cw/n,ch,0,0,c.width,c.height))};
+ function build(){built=true;for(const p of P){const g=document.createElement('div'),n=Math.ceil(p.arc/.085);p.g=g;p.s=[...Array(n)].map(()=>{const c=document.createElement('canvas');c.dataset.k=p.k;g.append(c);return c});wheel.append(g);
+  p.img=new Image();p.img.onload=()=>paint(p,p.img,p.img.naturalWidth,p.img.naturalHeight);p.img.src=`m/${p.k}.jpg`}}
+ function size(){const w=orbit.clientWidth;if(!w)return;if(!built)build();
+  R=Math.min(w/2/(innerWidth<700?.6:.78),520);h=R*TAU/total;orbit.style.height=Math.round(h*.98+R*.38)+'px';orbit.style.perspective=R*3+'px';const d=Math.min(devicePixelRatio||1,2);
+  for(const p of P){const n=p.s.length,t=p.arc/n,sw=2*R*Math.tan(t/2)+.7;p.s.forEach((c,j)=>{c.width=Math.round(sw*d);c.height=Math.round(h*d);Object.assign(c.style,{width:sw+'px',height:h+'px',marginLeft:-sw/2+'px',marginTop:-h/2+'px',transform:`rotateY(${p.c-p.arc/2+(j+.5)*t}rad) translateZ(${R}px)`})});if(p.img.complete)paint(p,p.img,p.img.naturalWidth,p.img.naturalHeight)}
+  draw();run()}
+ function draw(){wheel.style.transform=`translateZ(${-R}px) rotateX(${tilt}deg) rotateY(${a}rad)`;for(const p of P)p.g.style.setProperty('--o',(.4+.6*Math.min(1,Math.max(0,.5+.7*Math.cos(p.c+a)))).toFixed(3));
+  const f=near(a);if(f!==front){const old=P[front];front=f;clip.pause();clip.removeAttribute('src');if(old?.img.complete)paint(old,old.img,old.img.naturalWidth,old.img.naturalHeight);
+   const[c,t,s]=info(P[f].k);box.querySelector('strong').textContent=t;box.querySelector('small').textContent=s?`${c}, ${mmss(s)}`:c;open.lastChild.textContent=isPic(P[f].k)?isPage(P[f].k)?'Open':'View':'Play'}}
+ const awake=()=>seen&&isFlat()&&!document.hidden&&!dlg.open;
+ function tick(t){raf=0;if(!awake()){clip.pause();return}const dt=Math.min(.05,(t-t0)/1000||.016);t0=t;
+  if(!hold){const e=calm?1:1-Math.exp(-dt*4.5);a+=(to-a)*e;tiltTo=-14}tilt+=(tiltTo-tilt)*(1-Math.exp(-dt*8));
+  const still=!hold&&Math.abs(to-a)<.002&&Math.abs(tiltTo-tilt)<.05;if(still)a=to;draw();
+  const p=P[front],loop=!calm&&(!isPic(p.k)||isPage(p.k));
+  if(still&&loop){if(!clip.getAttribute('src')){clip.src=`m/${p.k}-loop.mp4`}if(clip.paused)clip.play().catch(()=>{})}
+  if(clip.readyState>1&&!clip.paused)paint(p,clip,clip.videoWidth,clip.videoHeight);
+  if(!still||loop)raf=requestAnimationFrame(tick)}
+ function run(){if(!raf&&R&&awake()){t0=performance.now();raf=requestAnimationFrame(tick)}}
+ const turn=d=>{to=rest((near(to)+d+P.length)%P.length,to);run()},show=k=>play(k,keys,false);
+ orbit.addEventListener('pointerdown',e=>{if(e.button)return;hold={x:e.clientX,y:e.clientY,a,k:e.target.dataset.k,far:0,v:0,px:e.clientX,pt:e.timeStamp,mouse:e.pointerType==='mouse'};orbit.setPointerCapture(e.pointerId);orbit.classList.add('held');run()});
+ orbit.addEventListener('pointermove',e=>{if(!hold)return;const dx=e.clientX-hold.x,dy=e.clientY-hold.y,dt=Math.max(1,e.timeStamp-hold.pt);hold.far=Math.max(hold.far,Math.hypot(dx,dy));hold.v=hold.v*.6+(e.clientX-hold.px)/dt*.4;hold.px=e.clientX;hold.pt=e.timeStamp;a=to=hold.a+dx/R;if(hold.mouse)tiltTo=Math.max(-28,Math.min(2,-14-dy*.08))});
+ const drop=e=>{if(!hold)return;const g=hold;hold=null;orbit.classList.remove('held');if(e.type==='pointerup'&&g.far<7){to=rest(near(a),a);if(g.k)show(g.k)}else{const v=e.timeStamp-g.pt>80?0:g.v;to=a+Math.max(-2.6,Math.min(2.6,v*260/R));to=rest(near(to),to)}run()};
+ orbit.addEventListener('pointerup',drop);orbit.addEventListener('pointercancel',drop);
+ prev.onclick=()=>turn(-1);next.onclick=()=>turn(1);open.onclick=()=>show(P[near(to)].k);
+ to=rest(0,0);a=calm?to:to+2.4;
+ new ResizeObserver(size).observe(orbit);new IntersectionObserver(([e])=>{seen=e.isIntersecting;run()}).observe(orbit);
+ document.addEventListener('visibilitychange',run);dlg.addEventListener('close',run);
+ return{keys,get a(){return a},get front(){return P[front]?.k},get playing(){return !clip.paused},get moving(){return Math.abs(to-a)>.002}}})();
+
 // the story holds the page still; "All videos" and "Contact" let it scroll
-const isFlat=()=>root.classList.contains('flat'),lock=on=>root.classList.toggle('lock',on);
+const lock=on=>root.classList.toggle('lock',on);
 function setFlat(on){root.classList.toggle('flat',on);lock(!on);$('mode').textContent=on?'3D story':'Simple view'}
 document.addEventListener('click',e=>{const b=e.target.closest('.out');if(!b)return;e.preventDefault();lock(false);$(b.dataset.to||b.getAttribute('href').slice(1)).scrollIntoView({behavior:calm?'auto':'smooth'})});
 $('home').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'})};
@@ -119,3 +170,4 @@ $('mode').onclick=()=>{setFlat(!isFlat());scrollTo(0,0)};
 {const ls=[...$('toc').children],seen=()=>{if(!isFlat())return;let on=null;for(const a of ls)if($(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.4)on=a;for(const a of ls)a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
  if(on&&$('toc').scrollWidth>$('toc').clientWidth)$('toc').scrollLeft=on.offsetLeft-40};addEventListener('scroll',seen,{passive:true});}
 addEventListener('walk-failed',()=>{setFlat(true);$('mode').hidden=true});
+window.mini=mini;
